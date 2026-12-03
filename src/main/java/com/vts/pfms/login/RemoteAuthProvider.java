@@ -27,7 +27,7 @@ public class RemoteAuthProvider implements AuthenticationProvider {
 
     private static final Logger log = LoggerFactory.getLogger(RemoteAuthProvider.class);
 
-    @Value("${is-mdm-connected}")
+    @Value("${is_mdm_connected}")
     private boolean isMdmConnected;
 
     private final MdmClient remoteAuthClient;

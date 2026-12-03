@@ -30,6 +30,7 @@ import org.springframework.stereotype.Repository;
 import com.vts.pfms.committee.model.Committee;
 import com.vts.pfms.committee.model.CommitteeSchedule;
 import com.vts.pfms.committee.model.PfmsNotification;
+import com.vts.pfms.milestone.model.MilestoneActivityFutureProgress;
 import com.vts.pfms.milestone.model.MilestoneActivityLevelConfiguration;
 import com.vts.pfms.model.BriefingFinance;
 import com.vts.pfms.model.BriefingHeading;
@@ -1866,6 +1867,75 @@ public class PrintDaoImpl implements PrintDao {
 				}catch (Exception e) {
 					e.printStackTrace();
 					return null;
+				}
+			}
+
+			@Override
+			public long saveFutureProgressForMilestone(MilestoneActivityFutureProgress progress) throws Exception {
+				if (progress.getMilestoneActivityFutureProgressId() == null) {
+				    manager.persist(progress);
+				} else {
+				    progress = manager.merge(progress);
+				}
+				manager.flush();
+				return progress.getMilestoneActivityFutureProgressId();
+			}
+
+			@Override
+			public MilestoneActivityFutureProgress findByScheduleIdAndMilestoneAcitivityId(Long scheduleId, Long milestoneActivityId) throws Exception {
+			    List<MilestoneActivityFutureProgress> list = manager.createQuery(
+			              "SELECT p FROM MilestoneActivityFutureProgress p "
+			            + "WHERE p.scheduleId = :sid "
+			            + "AND p.milestoneActivityId = :mid "
+			            + "AND p.isActive = 1 "
+			            + "ORDER BY p.milestoneActivityFutureProgressId DESC",
+			            MilestoneActivityFutureProgress.class)
+			        .setParameter("sid", scheduleId)
+			        .setParameter("mid", milestoneActivityId)
+			        .setMaxResults(1)
+			        .getResultList();
+
+			    return list.isEmpty() ? null : list.get(0);
+			}
+
+			@Override
+			public List<MilestoneActivityFutureProgress> findByScheduleId(Long scheduleId) throws Exception {
+			    return manager.createQuery(
+			            "SELECT p FROM MilestoneActivityFutureProgress p WHERE p.scheduleId = :sid AND p.isActive = 1",
+			            MilestoneActivityFutureProgress.class)
+			        .setParameter("sid", scheduleId)
+			        .getResultList();
+			}
+
+			@Override
+			public Committee findByCommitteeCode(String committeeShortName) throws Exception {
+				try {
+			        return manager.createQuery(
+			                "SELECT p FROM Committee p WHERE p.CommitteeShortName = :sid AND p.IsActive = 1",
+			                Committee.class)
+			            .setParameter("sid", committeeShortName)
+			            .setMaxResults(1)
+			            .getSingleResult();
+			    } catch (NoResultException e) {
+			        return null;
+			    }
+			}
+
+			private static final String PROCUREMENTDETAILS = """
+						SELECT f.DemandNo, f.DemandDate, f.EstimatedCost, f.ItemNomenclature, f.EPCdate, f.TecDate, f.TpcDate, f.OrderDate, f.OrderCost, f.ATPQTPDate, s.PftsStageName, f.remarks
+						FROM pfts_file f 
+						LEFT JOIN pfts_status s ON s.PftsStatusId = f.PftsStatusId AND f.IsActive = 1
+						WHERE f.ProjectId = :proid;
+					""";
+			@Override
+			public List<Object[]> getProcurementDetails(String proid) throws Exception {
+				try {
+					Query query = manager.createNativeQuery(PROCUREMENTDETAILS);
+					query.setParameter("proid", proid);			
+					return (List<Object[]>)query.getResultList();
+				}catch (Exception e) {
+					e.printStackTrace();
+					return List.of();
 				}
 			}
 	}

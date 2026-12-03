@@ -1,3 +1,4 @@
+<%@page import="com.vts.pfms.milestone.model.MilestoneActivityFutureProgress"%>
 <%@page import="com.vts.pfms.milestone.model.ProjectEconomicImpact"%>
 <%@page import="com.vts.pfms.milestone.dto.ProjectUtilizationBriefingDto"%>
 <%@page import="org.apache.commons.text.StringEscapeUtils"%>
@@ -83,7 +84,7 @@
 	List<Object[]> MilestoneList = (List<Object[]>) request.getAttribute("MilestoneActivityList");
 	String ProjectId = (String) request.getAttribute("projectid");
 	List<TotalDemand> totalprocurementdetails = (List<TotalDemand>) request.getAttribute("TotalProcurementDetails");
-	//List<List<Object[]>> ReviewMeetingList = (List<List<Object[]>>) request.getAttribute("ReviewMeetingList");
+	//List<List<Object[]>> ReviewMeetingList = (List<List<Object[]>>) request.getAttribute("ReviewMeetingList");pftsStatusList
 	//List<List<Object[]>> ReviewMeetingListPMRC = (List<List<Object[]>>) request.getAttribute("ReviewMeetingListPMRC");
 	Map<String, List<Object[]>> reviewMeetingListMap = (Map<String, List<Object[]>>) request.getAttribute("reviewMeetingListMap");
 	List<List<Object[]>> overallfinance = (List<List<Object[]>>)request.getAttribute("overallfinance");//b
@@ -107,7 +108,10 @@
 	Map<Integer,String> committeeWiseMap=(Map<Integer,String>)request.getAttribute("committeeWiseMap");
 	//Map<Integer,String> mapEB=(Map<Integer,String>)request.getAttribute("mapEB");
 
-	
+
+	if(projectattributeslist == null){
+		projectattributeslist = new ArrayList<>();
+	}
 	String ProjectCode="";
 		for(int i=0;i<projectattributeslist.size();i++){
 			ProjectCode = ProjectCode +projectattributeslist.get(i)[0].toString()  ;
@@ -119,8 +123,13 @@
 
 	String thankYouImg = (String)request.getAttribute("thankYouImg");
 	List<Object[]> RiskTypes = (List<Object[]>)request.getAttribute("RiskTypes");
-	Map<Integer,String> treeMapLevOne =(Map<Integer,String>)request.getAttribute("treeMapLevOne");
-	Map<Integer,String> treeMapLevTwo =(Map<Integer,String>)request.getAttribute("treeMapLevTwo");
+	
+	Map<Integer,String> treeMapLevOne   = (Map<Integer,String>) request.getAttribute("treeMapLevOne");
+	Map<Integer,String> treeMapLevTwo   = (Map<Integer,String>) request.getAttribute("treeMapLevTwo");
+	Map<Integer,String> treeMapLevThree = (Map<Integer,String>) request.getAttribute("treeMapLevThree");
+	Map<Integer,String> treeMapLevFour  = (Map<Integer,String>) request.getAttribute("treeMapLevFour");
+	Map<Integer,String> treeMapLevFive  = (Map<Integer,String>) request.getAttribute("treeMapLevFive");
+	
 	List<Object[]> envisagedDemandlist = (List<Object[]>)request.getAttribute("envisagedDemandlist");
 	
 
@@ -130,6 +139,11 @@
 		pftsStatusList = new ArrayList<>();
 	}
 
+
+Map<Long, MilestoneActivityFutureProgress> futureMap = (Map<Long, MilestoneActivityFutureProgress>) request.getAttribute("futureMap");
+if(futureMap == null){
+	futureMap = new LinkedHashMap<>();
+}
 	%>
 	
 		<%
@@ -141,6 +155,9 @@ String contextPath = request.getContextPath();
 String baseUrl = scheme + "://" + serverName
                  + (serverPort != 80 && serverPort != 443 ? ":" + serverPort : "")
                  + contextPath;
+
+
+String labCode = (String) session.getAttribute("labcode");
 
 
 %>
@@ -223,176 +240,9 @@ String baseUrl = scheme + "://" + serverName
 			</div>
 			<!-- ---------------------------------------- P-0  Div End----------------------------------------------------- -->
 			<!-- ---------------------------------------- P-1  Div ----------------------------------------------------- -->
-			<%char ch='a';for (int z = 0; z < projectidlist.size(); z++) {mainpdc="PDC:"+sdf.format(sdf1.parse(projectattributeslist.get(0)[6].toString()));
-			List<Object[]> revlist = ProjectRevList.get(z);Object[] projectattributes = projectattributeslist.get(z);pdc=pdc+"(PDC:"+sdf.format(sdf1.parse(projectattributes[6].toString()))+")<br>";%>
-			<%if (projectattributes != null) {%>
-			<div class="carousel-item ">
-				<div class="content-header row ">
-					<div class="col-md-1" ><img class="bp-18"   <%if(Drdologo!=null ){ %> src="data:image/*;base64,<%=Drdologo%>" alt="Logo"<%}else{ %> alt="File Not Found" <%} %> ></div>
-					<div class="col-md-1 bp-19" align="left"  ><b class="bp-20"><%=ProjectCode %></b>
-					<h6 class="bp-21"><%=pdc %></h6>
-					</div>
-					<div class="col-md-8"><h3>1<%if(projectidlist.size()>1) {%>(<%=(char)(ch++)%>)<%} %> . Project Attributes </h3></div>
-					<div class="col-md-1 bp-22" align="right"  ><b class="bp-20"><%=MeetingNo %></b></div>
-					<div class="col-md-1"><img class="bp-18"   <%if(lablogo!=null ){ %> src="data:image/*;base64,<%=lablogo%>" alt="Logo"<%}else{ %> alt="File Not Found" <%} %> >
-					</div>
-				</div>
-				<div class="content" align="center">
-				
-					<b class="bp-23">Project : <%=ProjectDetail.get(z)[1]%><% if (z != 0) { %>(SUB)<% } %></b>
-					<hr class="bp-24">
-					<table class="subtables bp-25" >
-						<tr>
-							<td class="bp-26"
-								>(a)</td>
-							<td class="bp-27"><b>Project
-									Title</b></td>
-							<td colspan="4" 
-								class="bp-28">
-								<%=projectattributes[1]%><span class="bp-29">PDC -(<%=sdf.format(sdf1.parse(projectattributes[6].toString()))%>)</span></td>
-						</tr>
-						<tr>
-							<td class="bp-30">(b)</td>
-							<td class="bp-31"><b>Project
-									Code</b></td>
-							<td colspan="4" class="prjattr bp-32"
-								><%=projectattributes[0]%>
-							</td>
-						</tr>
-						<tr>
-							<td class="bp-30">(c)</td>
-							<td class="bp-31"><b>Category</b></td>
-							<td colspan="4" class="prjattr bp-32"><%=projectattributes[14]%></td>
-						</tr>
-						<tr>
-							<td class="bp-30">(d)</td>
-							<td class="bp-31"><b>Date of Sanction</b></td>
-							<td colspan="4" class="prjattr bp-32" ><%=sdf.format(sdf1.parse(projectattributes[3].toString()))%></td>
-						</tr>
-						<tr>
-							<td class="bp-33">(e)</td>
-							<td class="bp-31"><b>Nodal
-									and Participating Labs</b></td>
-							<td colspan="4" class="prjattr bp-32"
-								>
-								<%if (projectattributes[15] != null) {%><%=projectattributes[15]%><%}%>
-							</td>
-						</tr>
-						<tr>
-							<td class="bp-30">(f)</td>
-							<td class="bp-31"><b>Objective</b></td>
-							<td colspan="4"  class="prjattr bp-32 bp-34"
-								>
-								<%=projectattributes[4]%></td>
-						</tr>
-						<tr>
-							<td class="bp-30">(g)</td>
-							<td class="bp-31"><b>Deliverables</b></td>
-							<td colspan="4" class="prjattr bp-32"
-								><%=projectattributes[5]%></td>
-						</tr>
-						<tr>
-						    <td rowspan="2" class="bp-30">(h)</td>
-						    <td rowspan="2" class="bp-31"><b>PDC</b></td>
-						
-						    <td colspan="2" class="text-center"> Original</td>
-						    <% if (ProjectRevList.get(z).size() > 0) { %>
-						        <td colspan="2" class="text-center">Revised</td>
-						    <% } %>
-						</tr>
-						
-						<tr>
-						    <% if (ProjectRevList.get(z).size() > 0) { %>
-						        <td colspan="2" class="prjattr text-center"><%= sdf.format(sdf1.parse(ProjectRevList.get(z).get(0)[12].toString())) %></td>
-						        <td colspan="2" class="prjattr text-center">
-						            <% if (LocalDate.parse(projectattributes[6].toString()).isEqual(LocalDate.parse(ProjectRevList.get(z).get(0)[12].toString()))) { %>
-						                -
-						            <% } else { %>
-						                <%= sdf.format(sdf1.parse(projectattributes[6].toString())) %>
-						            <% } %>
-						        </td>
-						    <% } else { %>
-						        <td colspan="2" class="prjattr text-center"><%= sdf.format(sdf1.parse(projectattributes[6].toString())) %></td>
-						    <% } %>
-						</tr>
-						
-						<tr>
-						    <td rowspan="3" class="bp-35">(i)</td>
-						    <td rowspan="3" class="pl-1"><b>Cost Breakup( In &#8377; <span class="currency">Lakhs</span>)</b></td>
-						
-						    <% if (ProjectRevList.get(z).size() > 0) { %>
-						        <td class="bp-36">RE Cost</td>
-						        <td class="prjattr text-center"><%= ProjectRevList.get(z).get(0)[17] %></td>
-						        <td colspan="2" class="prjattr text-center"><%= projectattributes[8] %></td>
-						</tr>
-						<tr>
-						        <td class="bp-36">FE Cost</td>
-						        <td class="prjattr text-center"><%= ProjectRevList.get(z).get(0)[16] %></td>
-						        <td colspan="2" class="prjattr text-center"><%= projectattributes[9] %></td>
-						</tr>
-						<tr>
-						        <td class="bp-36">Total Cost</td>
-						        <td class="prjattr text-center"><%= ProjectRevList.get(z).get(0)[11] %></td>
-						        <td colspan="2" class="prjattr text-center"><%= projectattributes[7] %></td>
-						</tr>
-						    <% } else { %>
-						        <td class="bp-36">RE Cost</td>
-						        <td class="prjattr"><%= projectattributes[8] %></td>
-						</tr>
-						<tr>
-						        <td class="bp-36">FE Cost</td>
-						        <td class="prjattr"><%= projectattributes[9] %></td>
-						</tr>
-						<tr>
-						        <td class="bp-36">Total Cost</td>
-						        <td class="prjattr"><%= projectattributes[7] %></td>
-						</tr>
-						    <% } %>
-						<tr>
-							<td class="bp-33">(j)</td>
-							<td class="bp-31"><b>No.of Meetings held</b></td>
-							<td colspan="4">
-								<%
-								    Map<String, Object> ebPmrcMap = new LinkedHashMap<String, Object>();
-								    ebPmrcMap.put("PMRB", 0);
-								    ebPmrcMap.put("EB", 0);
-								
-								    if (ebandpmrccount != null && z < ebandpmrccount.size()) {
-								        List<Object[]> ebandpmrcsub = ebandpmrccount.get(z);
-								        if (ebandpmrcsub != null) {
-								            for (Object[] row : ebandpmrcsub) {
-								                if (row != null && row.length > 1 && row[0] != null) {
-								                    ebPmrcMap.put(row[0].toString().trim(), row[1] != null ? row[1] : 0);
-								                }
-								            }
-								        }
-								    }
-								
-								    for (Map.Entry<String, Object> e : ebPmrcMap.entrySet()) {
-								%>
-								    <b><%= e.getKey() %> : </b>
-								    <span><%= e.getValue() %></span> &emsp;&emsp;
-								<%  } %>
-							</td>
-						</tr>
-						<tr>
-							<td class="bp-33">(k)</td>
-							<td class="bp-37"><b>Current
-									Stage of Project</b></td>
-															  	<%
-											   String colorCode = projectdatadetails.get(z)!=null ? (String) projectdatadetails.get(z)[11] : "#77D970";
-											   String className = "C" + colorCode.replace("#", "").toUpperCase();
-											%>
-											<td colspan="4" 
-		  									 class="ctm-td <%=className%>"> <%= projectdatadetails.get(z) != null ? "<b class="+4+">" + projectdatadetails.get(z)[10] + "</b>" : "Data Not Found" %>
-										</td>
-
-						</tr>
-					</table>
-				</div></div>
-					<%} else {%>
-					<div align="center" class="bp-39">Complete ProjectData Not Found</div>
-					<%}%><%}%>
+			
+						<jsp:include page="briefingPaper/ProjectAttributesPresentation.jsp" />
+			
 			<!-- ----------------------------------------  P-1  Div ----------------------------------------------------- -->
 			<!-- ---------------------------------------- P-2a Div ----------------------------------------------------- -->
 			<div class="carousel-item ">
@@ -667,8 +517,8 @@ String baseUrl = scheme + "://" + serverName
 								<th class="width15">SN</th>
 								<th class="width20">ID</th>
 								<th class="width315">Recommendation Point</th>
-								<th class="width100">PDC</th>
-								<th class="width200">Responsibility</th>
+								<th class="width100">ADC <br> PDC</th>
+								<th class="width200">Responsible agency/person</th>
 								<th class="width70">Status(DD)</th>
 								<th class="width250">Remarks</th>
 							</tr>
@@ -696,7 +546,7 @@ String baseUrl = scheme + "://" + serverName
 										 key2=entry.getKey().toString();
 									 } }
 									 
-								String committeeCode = committee.getCommitteeShortName().trim().toUpperCase();
+								String committeeCode = obj[23] !=null ? obj[23].toString() : committee.getCommitteeShortName().trim().toUpperCase();
 								String splCommittee = committeeCode;
 								if("PMRC".equalsIgnoreCase(committeeCode)|| "PMRB".equalsIgnoreCase(committeeCode)){
 									LocalDate scheduleDate = obj[20] != null ? LocalDate.parse(obj[20].toString()) : null;
@@ -776,7 +626,7 @@ String baseUrl = scheme + "://" + serverName
 									<%} %>
 									<%}else { %><span class="notassign">NA</span><%} %>
 							</td>
-							<td><% if (obj[19] != null) { %><%= (obj[19].toString())%> <% } %></td>
+							<td><% if (obj[19] != null) { %><%= (obj[19].toString())%> <% } else{ %> - <%} %></td>
 						</tr>
 						<% i++; }
 						} %>
@@ -840,7 +690,7 @@ String baseUrl = scheme + "://" + serverName
 								<th class="width280">Action Point</th>
 								<th class="width95">ADC <br>PDC</th>
 								<!-- <th style="width: 95px;">ADC</th> -->
-								<th class="width205">Responsibility</th>
+								<th class="width205">Responsible agency/person</th>
 								<th class="width80">Status(DD)</th>
 								<th class="width200">Remarks</th>
 								<!-- <th style="width: 20px;">Info</th> -->
@@ -866,7 +716,7 @@ String baseUrl = scheme + "://" + serverName
 								<td class="text-center">
 								<%
 
-								String committeeCode = committee.getCommitteeShortName().trim().toUpperCase();
+								String committeeCode = obj[21] != null ? obj[21].toString() : committee.getCommitteeShortName().trim().toUpperCase();
 								String splCommittee = committeeCode;
 								if("PMRC".equalsIgnoreCase(committeeCode)|| "PMRB".equalsIgnoreCase(committeeCode)){
 									LocalDate scheduleDate = obj[20] != null ? LocalDate.parse(obj[20].toString()) : null;
@@ -2009,706 +1859,15 @@ String baseUrl = scheme + "://" + serverName
 			<!-- ----------------------------------------   P-7c Div ----------------------------------------------------- -->
 
 			<!-- ---------------------------------------- P-8a  Details of Procurement Plan Div ----------------------------------------------------- -->
-<% int chapter=1;int chapter2=1;
-for (int z = 0; z < projectidlist.size(); z++){  %>
-			<div class="carousel-item ">
-
-					<div class="content-header row ">
-					<div class="col-md-1" ><img class="bp-18"   <%if(Drdologo!=null ){ %> src="data:image/*;base64,<%=Drdologo%>" alt="Logo"<%}else{ %> alt="File Not Found" <%} %> ></div>
-					<div class="col-md-1 bp-19" align="left"  ><b class="bp-20"><%=ProjectCode %></b>
-					<h6 class="bp-21"><%=pdc %></h6>
-					</div>
-					<div class="col-md-8">
-						<h3>8 (a<%if(projectidlist.size()>1) {%><%="."+chapter++%><%} %>) Details of Procurement Plan (Major Items) (<%=ProjectDetail.get(z)[1]%>)</h3>
-					</div>
-					<div class="col-md-1 bp-22" align="right"  ><b class="bp-20"><%=MeetingNo %></b></div>
-					<div class="col-md-1"><img class="bp-18"   <%if(lablogo!=null ){ %> src="data:image/*;base64,<%=lablogo%>" alt="Logo"<%}else{ %> alt="File Not Found" <%} %> >
-					</div>
-					</div>
-				<div class="content">
-					
-					<% if (ProjectDetail.size() > 1) { %>
-					<div>
-						<b>Project : <%=ProjectDetail.get(z)[1]%> <% if (z != 0) {  %>(SUB)<% }  %> </b>
-					</div>
-					<% } %>
-					
-									<table class="subtables bp-62"  >
-										<thead>
-										<tr>
-											<th colspan="11" class="text-center"> <span class="currency" >(In &#8377; Lakhs)</span></th>
-										</tr>
-										 <tr>
-										 	<th colspan="11" class="std">Demand Details ( > &#8377; <% if (projectdatadetails.get(0) != null && projectdatadetails.get(0)[13] != null) { %>
-													<%=projectdatadetails.get(0)[13].toString().replaceAll("\\.\\d+$", "")%> ) <% } else { %> - )<% } %>
-												
-											</th>
-										</tr>
-										</thead>
-										
-										<tr>
-											<th class="std bp-63" >SN</th>
-											<th class="std bp-64" >Demand No<br>Demand Date</th>
-<!-- 											<th class="std" style="border: 1px solid black;max-width:90px; ">Demand Date</th>
- -->											<th class="std bp-65" colspan="4" > Nomenclature</th>
-										 	<th class="std bp-64" > Est. Cost</th>
-											<th class="std bp-64" > Status</th>
-											<th class="std bp-65" colspan="3">Remarks</th>
-										</tr>
-										    <% int k=0;
-										    if(procurementOnDemand.get(z)!=null &&  procurementOnDemand.get(z).size()>0){
-										    Double estcost=0.0;
-										    Double socost=0.0;
-										    for(Object[] obj : procurementOnDemand.get(z)){ 
-										    	k++; %>
-											<tr>
-												<td class="std border border-dark"  ><%=k%></td>
-												<td class="std border border-dark"  ><%=obj[1]%><br><%=sdf.format(sdf1.parse(obj[3].toString()))%></td>
-<%-- 												<td class="std"  style=" border: 1px solid black;"><%=sdf.format(sdf1.parse(obj[3].toString()))%></td>
- --%>												<td class="std" colspan="4" ><%=obj[8]%></td>
-												<td class="std text-right"> <%=format.format(new BigDecimal(obj[5].toString())).substring(1)%></td>
-												<td class="std border border-dark"  > <%=obj[10]%> </td>
-												<td class="std border border-dark" colspan="3" ><%=obj[11]%> </td>		
-											</tr>		
-											<%
-											estcost += Double.parseDouble(obj[5].toString());
-										    }%>
-										    
-										    <tr>
-										    	<td class="std" colspan="8" ><b>Total</b></td>
-										    	<td class="std text-center" ><b><%=df.format(estcost)%></b></td>
-										    	
-										    	<td class="std text-right" colspan="2"></td>
-
-										    </tr>
-										    
-										    
-										    <% }else{%>											
-												<tr><td colspan="11"  class="std border border-dark text-center"  >Nil </td></tr>
-											<%} %>
-											<!-- ********************************Future Demand Start *********************************** -->
-											<tr>
-											<th class="std" colspan="11" class="border border-dark"><span class="mainsubtitle">Future Demand</span></th>
-											</tr>
-											<tr>
-												 <th class="std border border-dark width15" >SN</th>
-													 <th class="std border border-dark width295"  colspan="4" > Nomenclature</th>
-													 <th class="std  border border-dark width80" > Est. Cost-Lakh &#8377;</th>
-													 <th class="std border border-dark widthM50" > Status</th>
-													 <th class="std border border-dark widthM310" colspan="4" >Remarks</th>
-											</tr>
-										
-										    			    <% int a=0;
-										    if(envisagedDemandlist!=null &&  envisagedDemandlist.size()>0){
-										    Double estcost=0.0;
-										    Double socost=0.0;
-										    for(Object[] obj : envisagedDemandlist){ 
-										    	a++; %>
-											<tr>
-												<td class="std border border-dark"  ><%=a%></td>
-												<td class="std border border-dark" colspan="4"  ><%=obj[3]%></td>
-												<td class="std border border-dark text-right"> <%=format.format(new BigDecimal(obj[2].toString())).substring(1)%></td>
-												<td class="std border border-dark"  > <%=obj[6]%> </td>
-												<td class="std border border-dark" colspan="4"><%=obj[4]%> </td>		
-											</tr>		
-											<%
-												estcost += Double.parseDouble(obj[2].toString());
-										    }%>
-										    
-										    <tr>
-										    	<td  class="std border border-dark text-right"colspan="7" ><b>Total</b></td>
-										    	<td class="std border border-dark text-right"  colspan="4"><b><%=df.format(estcost)%></b></td>
-										    </tr>
-										    
-										    
-										    <% }else{%>											
-												<tr><td colspan="11" class="std border border-dark text-right" >Nil </td></tr>
-											<%} %>
-											
-									<!-- ********************************Future Demand End *********************************** -->
-											
-											 <tr >
-											 
-												<th  class="std"  colspan="11">Orders Placed ( > &#8377; <% if (projectdatadetails.get(0) != null && projectdatadetails.get(0)[13] != null) { %>
-													<%=projectdatadetails.get(0)[13].toString().replaceAll("\\.\\d+$", "")%> ) <% } else { %> - )<% } %>
-												</th>
-											 </tr>
-										
-										  	 <tr>	
-										  	 	 <th class="std border border-dark width30" rowspan="1">SN</th>
-										  	 	 <th class="std border border-dark width150" >Demand No <br>Demand  Date</th>
-										  	 	<!--  <th class="std" style="border: 1px solid black;" >Demand  Date</th> -->
-												 <th class="std border border-dark" colspan="2" > Nomenclature</th>
-												 <th class="std border border-dark width150"  >Supply Order No <br> SO Date </th>
-												 <th class="std width100 border border-dark"  colspan="1" >SO Cost-Lakh &#8377;</th>
-												<!--  <th class="std" style="border: 1px solid black;max-width:90px;	">DP Date</th> -->
-													 <th class="std width100 border border-dark" >DP Date<br> Rev DP</th>
-												 <th class="std  width200 border border-dark" colspan="2" >Vendor Name</th>
-												 <th class="std width80 border border-dark" > Status</th>
-												<th class="std width200 border border-dark "> Remarks</th>
-												</tr>
-											
-											
-											<%if(procurementOnSanction.get(z)!=null && procurementOnSanction.get(z).size()>0){ 
-												  int rowk=0;
-										    	  Double estcost=0.0;
-												  Double socost=0.0;
-												  String demand="";
-												  List<Object[]> list = new ArrayList<>();
-												  for(Object[] obj:procurementOnSanction.get(z)){ 
-													if(obj[2]!=null){
-														if(!obj[1].toString().equalsIgnoreCase(demand)){
-															rowk++;
-											  	 		 	 list = procurementOnSanction.get(z).stream().filter(e-> e[0].toString().equalsIgnoreCase(obj[0].toString())).collect(Collectors.toList());
-														}
-													}
-													  
-											%>
-					<tr>
-					<td <%if(!obj[1].toString().equalsIgnoreCase(demand)){ %>  class="bp-66"<%} else{ %> class="bp-67"<%} %>>
-					<%if(!obj[1].toString().equalsIgnoreCase(demand)){ %>
-					<%=rowk %>
-					<%} %>
-					</td>
-					<td <%if(!obj[1].toString().equalsIgnoreCase(demand)){ %> class="bp-66"<%} else{ %> class="bp-67"<%} %>>
-					<%if(!obj[1].toString().equalsIgnoreCase(demand)){ %><%if(obj[1]!=null) {%> <%=obj[1].toString()%><% }else{ %>-<%} %><br>
-					<%=sdf.format(sdf1.parse(obj[3].toString()))%>
-					<%} %>
-					</td>
-					<td colspan="2" <%if(!obj[1].toString().equalsIgnoreCase(demand)){ %> class="bp-66"<%} else{ %> class="bp-67"<%} %>>
-					<%if(!obj[1].toString().equalsIgnoreCase(demand)){ %>
-					<%=obj[8]%>
-					<%} %>
-					</td>
-				<td class="border border-dark text-center">
-				<% if(obj[2]!=null){%> <%=(obj[2].toString())%> <%}else{ %>-<%} %><br>
-					<%if(obj[16]!=null){%> <%=sdf.format(sdf1.parse(obj[16].toString()))%> <%}else{ %> - <%} %>
-				</td>
-				<td class="border border-dark text-right"><%if(obj[6]!=null){%> <%=format.format(new BigDecimal(obj[6].toString())).substring(1)%> <%} else{ %> - <%} %></td>
-				<td class="border border-dark">
-				<%if(obj[4]!=null){%> <%=sdf.format(sdf1.parse(obj[4].toString()))%> <%}else{ %> - <%} %><br>
-				<span class="text-center"><%if(obj[7]!=null){if(!obj[7].toString().equals("null")){%> <%=sdf.format(sdf1.parse(obj[7].toString()))%><%}}else{ %>-<%} %></span>	</td>
-					<td colspan="2" class="border border-dark"><%=obj[12] %> </td>
-					<td <%if(!obj[1].toString().equalsIgnoreCase(demand)){ %>class="bp-66"<%} else{ %> class="bp-67"<%} %>>
-						<%if(!obj[1].toString().equalsIgnoreCase(demand)){ %>
-					<%=obj[10]%>
-					<%} %>
-					
-					</td>					
-					<td <%if(!obj[1].toString().equalsIgnoreCase(demand)){ %> class="bp-66"<%} else{ %> class="bp-67"<%} %>>
-						<%if(!obj[1].toString().equalsIgnoreCase(demand)){ %>
-					<%=(obj[11].toString())%>
-					<%} %>
-					</td>
-					</tr>
-											<%
-											demand = obj[1].toString();
-											Double value = 0.00;
-								  	 		if(obj[6]!=null){
-								  	 			value=Double.parseDouble(obj[6].toString());
-								  	 		}
-								  	 		
-								  	 		estcost += Double.parseDouble(obj[5].toString());
-								  	 		socost +=  value;
-											}
-											%>
-											
-												<tr>
-										    	<td colspan="5" class="std border border-dark text-right" ><b>Total</b></td>
-										    	<td colspan="1" class="std border border-dark text-right" ><b><%=df.format(socost)%></b></td>
-										    	<td colspan="5" class="std border border-dark text-right" ></td>
-										   		 </tr>	
-										 <% }else{%>
-											
-												<tr><td colspan="8"  class="std border border-dark text-right text-center">Nil </td></tr>
-											<%} %>
-									</table> 
-					<table class="subtables bp-55 mb-1" >
-						<thead>
-							<tr>
-								<th colspan="5" class="text-right border-0"><span class="currency">(In &#8377; Lakhs)</span></th>
-							</tr>
-							<tr>
-								<th colspan="5"><span class="mainsubtitle">Total Summary of Procurement</span></th>
-							</tr>
-						</thead>
-
-						<tbody>
-							<tr>
-								<th>No. of Demand</th>
-								<th>Est. Cost</th>
-								<th>No. of Orders</th>
-								<th>SO Cost</th>
-								<th>Expenditure</th>
-							</tr>
-
-							<% if (totalprocurementdetails != null && totalprocurementdetails.size() > 0) {
-								for (TotalDemand obj : totalprocurementdetails) {
-									if (obj.getProjectCode().equalsIgnoreCase(String.valueOf(ProjectDetail.get(z)[1]))) { %>
-							<tr>
-								<td class="text-center"><%=obj.getDemandCount()%></td>
-								<td class="text-center"><%=obj.getEstimatedCost()%></td>
-								<td class="text-center"><%=obj.getSupplyOrderCount()%></td>
-								<td class="text-center"><%=obj.getTotalOrderCost()%></td>
-								<td class="text-center"><%=obj.getTotalExpenditure()%></td>
-							</tr>
-							<% } } } else { %>
-							<tr>
-								<td class="std text-center" colspan="5" >IBAS
-									Server Could Not Be Connected</td>
-							</tr>
-							<% } %>
-						</tbody>
-					</table>
 			
-				
-				</div>
-
-			</div>
-
-
-			<!-- ----------------------------------------  Details of Procurement Plan Div ----------------------------------------------------- -->
 			
-			<!-- ---------------------------------------- P-8b  Procurement status Report Div ----------------------------------------------------- -->
-
- <%--for (int z = 0; z < projectidlist.size(); z++) { %> --%>
-			<div class="carousel-item ">
-
-	
-				
-					<div class="content-header row ">
-					<div class="col-md-1" ><img class="bp-18"   <%if(Drdologo!=null ){ %> src="data:image/*;base64,<%=Drdologo%>" alt="Logo"<%}else{ %> alt="File Not Found" <%} %> ></div>
-					<div class="col-md-1 bp-19" align="left"  ><b class="bp-20"><%=ProjectCode %></b>
-					<h6 class="bp-21"><%=pdc %></h6>
-					</div>
-					<div class="col-md-8">
-						<h3>8 (b<%if(projectidlist.size()>1) {%><%="."+(chapter2++)%><%} %>) Procurement Status <%if(projectidlist.size()>1) {%> (<%=ProjectDetail.get(z)[1]%> ) <%} %></h3>
-					</div>
-					<div class="col-md-1 bp-22" align="right"  ><b class="bp-20"><%=MeetingNo %></b></div>
-					<div class="col-md-1"><img class="bp-18"   <%if(lablogo!=null ){ %> src="data:image/*;base64,<%=lablogo%>" alt="Logo"<%}else{ %> alt="File Not Found" <%} %> >
-					</div>
-					</div>
-
-				<div class="content">
-					
-					<%
-					if (ProjectDetail.size() > 1) {
-					%>
-					<div>
-						<b>Project : <%=ProjectDetail.get(z)[1]%> <% if (z != 0) {  %>(SUB)<% }  %> </b>
-					</div>
-					<% } %>
-
-			
-							 		<table  class="bp-68" >
-									<thead>
-										<tr>
-											<th colspan="29" class="text-right border-0"><span class="currency">(In &#8377; Lakhs)</span></th>
-										</tr>
-										<tr>
-											<th colspan="29" ><span class="mainsubtitle">Procurement Status</span></th>
-									 	</tr>
-									 	<tr>
-											<th class="width40">SN</th>
-											<th class="width280">Item Name</th>
-											<th class="width155">Est/SO Cost <br><span class="currency font-weight-bold"  >(In &#8377; Lakhs)</span></th>
-										<%for(int i=0;i<=pftsStatusList.size();i++) {%>
-										<th class="width35"><%=i %></th>
-										<%} %>
-									 	</tr>
-									</thead>
-									<tbody>
-								    <%	List<Object[]> procuremntsList = new ArrayList<>();
-											if( procurementOnDemand.get(z)!=null ){  procuremntsList.addAll(procurementOnDemand.get(z)); }
-											if( procurementOnSanction.get(z)!=null ){  procuremntsList.addAll(procurementOnSanction.get(z)); }
-									%>
-									     <%int psn=0; for(Object[] proc : procuremntsList){psn++; %>
-											  <tr>
-												<td class="text-center"><%=psn %></td>
-												<td>
-													<%if(proc[8].toString().length()>60){ %>
-													<%=(proc[8].toString().substring(0,60)) %> ...
-													<%}else{ %>
-													<%=(proc[8].toString() )%>
-													<%} %>
-												</td>
-												<td class="text-right">
-													<%if(proc[9].toString().equalsIgnoreCase("S")){ %>
-														<%=proc[6] %>
-													<%}else{ %>
-														<%=proc[5] %>
-													<%} %>
-												</td>
-												<td class="bg-success"></td>
-												<% int filestatus = Integer.parseInt(proc[13].toString());
-													int tempstatus = filestatus;
-												%>
-												<%
-												int tdc = 1;
-												for(Object obj : pftsStatusList){ %>
-												
-													<%if(filestatus>11){  filestatus--;  } %>
-													<%if(filestatus>25){  filestatus--;  } %>
-													
-													
-													<%if(tdc < (tempstatus)){ %>
-														<td class="bg-success"></td>
-													<%}else if(tdc == (tempstatus)){ %>
-														<td class="bg-success text-light">*</td>
-													<%}else if(tdc >(tempstatus)){ %>
-														<td ></td>
-													<%} %>
-													
-												<%tdc++; } %>
-											</tr>
-									<%}if(envisagedDemandlist!=null && envisagedDemandlist.size()>0){
-										for(Object[] envi : envisagedDemandlist){psn++; %>
-										<tr>
-												<td class="text-center"><%=psn %></td>
-												<td><%=envi[3] %></td>
-												<td class="text-right"><%=envi[2] %></td>
-												<td class="bp-69">*</td>
-												<%for(int index = 0; index < pftsStatusList.size(); index++){ %>
-												<td></td>
-												<%} %>
-												</tr>
-										<%}} %>
-
-										
-										<%if(psn ==0 && envisagedDemandlist.size()==0 ){ %>
-											<tr>
-										      <td colspan="<%= pftsStatusList.size() + 4%>" class="text-center">Nil</td>
-										   </tr>
-										<%} %>
-										
-								 	</tbody>
-								</table>
-								<table class="subtables bp-70">
-								
-								<%
-								    if (pftsStatusList != null && !pftsStatusList.isEmpty()) {
-								    	pftsStatusList.add(0, new Object[]{"0","","Demand to be Initiated."});
-								        int total = pftsStatusList.size();
-								        int rowsPerColumn = (int) Math.ceil((double) total / 4);
-								
-								        int totalColumns = (int) Math.ceil((double) total / rowsPerColumn);
-								
-								        for (int row = 0; row < rowsPerColumn; row++) {
-								%>
-								            <tr>
-								<%
-								            for (int col = 0; col < totalColumns; col++) {
-								
-								                int index = col * rowsPerColumn + row;
-								
-								                if (index < total) {
-								
-								                    Object[] status = pftsStatusList.get(index);
-								%>
-								                    <td><%= status[0] %></td>
-								                    <td><%= status[2] %></td>
-								<%
-								                } else {
-								%>
-								                    <td></td>
-								                    <td></td>
-								<%
-								                }
-								            }
-								%>
-								            </tr>
-								<%
-								        }
-								    }
-								%>
-								
-								</table>
-								<!-- <table class="subtables bp-70"  >
-								    <tr>
-										<td>0</td>
-										<td>Demand to be Initiated</td>
-										<td>7</td>
-										<td>TCEC Approved</td>
-										<td>14</td>
-										<td>CDR</td>
-										<td>21</td>
-										<td>Inward Inspection Clearance</td>
-									</tr>
-									<tr>
-							            <td>1</td>
-										<td>Demand Initiated</td>
-										<td>8</td>
-										<td>TPC Approved</td>
-										<td>15</td>
-										<td>Acceptance of Critical BoM by Dev Partner</td>
-										<td>22</td>
-										<td>Payment Process</td>
-									</tr>
-									<tr>
-										<td>2</td>
-										<td>SPC Cleared</td>
-									    <td>9</td>
-										<td>Financial Sanction</td>
-										<td>16</td>
-										<td>Realization Completed</td>
-										<td>23</td>
-										<td>Partially Paid</td>
-									</tr>
-									<tr>
-										<td>3</td>
-										<td>Demand Approved</td>
-									    <td>10</td>
-										<td>Order Placement</td>
-										<td>17</td>
-										<td>FAT Completed</td>
-										<td>24</td>
-										<td>Payment Released</td>
-									</tr>
-									<tr>
-										<td>4</td>
-										<td>Tender Enquiry Floated</td>
-										<td>11</td>
-										<td>PDR</td>
-										<td>18</td>
-										<td>ATP/QTP Completed</td>
-										<td>25</td>
-										<td>Available for Integration</td>
-									</tr>
-									<tr>
-										<td>5</td>
-										<td>Receipt of Quotations</td>
-										<td>12</td>
-										<td>SO for Critical BoM by Dev Partner</td>
-										<td>19</td>
-										<td>Delivery at Stores</td>
-										<td></td>
-										<td></td>
-									</tr>
-									<tr>
-										<td>6</td>
-										<td>Tender Opening</td>
-										<td>13</td>
-										<td>DDR</td>
-										<td>20	</td>
-										<td>SAT / SoFT</td>
-										<td></td>
-										<td></td>
-									</tr>
-								</table> -->
-					</div></div><% } %>
-			<!-- ---------------------------------------- Procurement status Report Div ----------------------------------------------------- -->
+			<jsp:include page="briefingPaper/ProcurementDetailsPresentation.jsp" />
 
 			<!-- ---------------------------------------- P-9  Overall Financial Status Div ----------------------------------------------------- -->
-	<% char fch='a'; for (int z = 0; z < projectidlist.size(); z++) {%>
-			<div class="carousel-item ">
-
-					<div class="content-header row ">
-					<div class="col-md-1" ><img class="bp-18"   <%if(Drdologo!=null ){ %> src="data:image/*;base64,<%=Drdologo%>" alt="Logo"<%}else{ %> alt="File Not Found" <%} %> ></div>
-					<div class="col-md-1 bp-19" align="left"  ><b class="bp-20"><%=ProjectCode %></b>
-					<h6 class="bp-21"><%=pdc %></h6>
-					</div>
-					<div class="col-md-8">
-					<h3>9<%if(projectidlist.size()>1) {%> (<%=(fch++) %>) <%} %>.  Overall Financial Status</h3>
-					</div>
-					<div class="col-md-1 bp-22" align="right"  ><b class="bp-20"><%=MeetingNo %></b></div>
-					<div class="col-md-1"><img class="bp-18"   <%if(lablogo!=null ){ %> src="data:image/*;base64,<%=lablogo%>" alt="Logo"<%}else{ %> alt="File Not Found" <%} %> >
-					</div>
-					</div>
-				<div class="content">
-					<%
-						double totSanctionCost=0,totReSanctionCost=0,totFESanctionCost=0;
-	                	double totExpenditure=0,totREExpenditure=0,totFEExpenditure=0;
-	                 	double totCommitment=0,totRECommitment=0,totFECommitment=0,totalDIPL=0,totalREDIPL=0,totalFEDIPL=0;
-		                double totBalance=0,totReBalance=0,totFeBalance=0,btotalRe=0,btotalFe=0;
-						%>
-					<% if (ProjectDetail.size() > 1) { %>
-					<div>
-						<b>Project : <%=ProjectDetail.get(z)[1]%> <% if (z != 0) {  %>(SUB)<% }  %> </b>
-					</div>
-					<% } %>
-
-					<br>
-					<table class="subtables" >
-						<thead>
-							<tr>
-								<td colspan="14" class="text-right border-0"><span
-									class="currency"><b>(In &#8377; <%if("DLRL".equalsIgnoreCase(labInfo.getLabCode())){ %>Lakhs<%}else {%>Crore<%} %>)</b></span></td>
-							</tr>
-							<tr>
-								<th colspan="2" class="bp-71">Head </th>
-								<th colspan="2" class="bp-72">Sanction </th>
-								<th colspan="2" class="bp-72">Expenditure </th>
-								<th colspan="2" class="bp-72">Out Commitment </th>
-								<th colspan="2" class="bp-72">Balance </th>
-								<th colspan="2" class="bp-72">DIPL </th>
-								<th colspan="2" class="bp-72">Notional Balance </th>
-							</tr>
-							<tr>
-								<th class="width30 text-center">SN</th>
-								<th class="width180" width="10">Head</th>
-								<th>RE</th>
-								<th>FE</th>
-								<th>RE</th>
-								<th>FE</th>
-								<th>RE</th>
-								<th>FE</th>
-								<th>RE</th>
-								<th>FE</th>
-								<th>RE</th>
-								<th>FE</th>
-								<th>RE</th>
-								<th>FE</th>
-							</tr>
-						</thead>
-			          <%if(IsIbasConnected==null || IsIbasConnected.equalsIgnoreCase("Y")) { %>
-			                    <tbody>
-			                    <% 
-
-				                int count=1;
-			                        if(projectFinancialDetails!=null && projectFinancialDetails.size()>0 && projectFinancialDetails.get(z)!=null ){
-			                      for(ProjectFinancialDetails projectFinancialDetail:projectFinancialDetails.get(z)){                       %>
-			 
-			                         <tr>
-										<td align="center" class="bp-73"><%=count++ %></td>
-										<td ><b><%=projectFinancialDetail.getBudgetHeadDescription()%></b></td>
-										<td align="right" class="text-right"><%=df.format(projectFinancialDetail.getReSanction()) %></td>
-										<%totReSanctionCost+=(projectFinancialDetail.getReSanction());%>
-										<td align="right" class="text-right"><%=df.format(projectFinancialDetail.getFeSanction())%></td>
-										<%totFESanctionCost+=(projectFinancialDetail.getFeSanction());%>
-										<td align="right" class="text-right"><%=df.format(projectFinancialDetail.getReExpenditure()) %></td>
-										<%totREExpenditure+=(projectFinancialDetail.getReExpenditure());%>
-									    <td align="right" class="text-right"><%=df.format(projectFinancialDetail.getFeExpenditure())%></td>
-										<%totFEExpenditure+=(projectFinancialDetail.getFeExpenditure());%>
-									    <td align="right" class="text-right"><%=df.format(projectFinancialDetail.getReOutCommitment())%></td>
-										<%totRECommitment+=(projectFinancialDetail.getReOutCommitment());%>
-									    <td align="right" class="text-right"><%=df.format(projectFinancialDetail.getFeOutCommitment())%></td>
-										<%totFECommitment+=(projectFinancialDetail.getFeOutCommitment());%>
-										<td align="right" class="text-right"><%=df.format(projectFinancialDetail.getReBalance()+projectFinancialDetail.getReDipl())%></td>
-										<%btotalRe+=(projectFinancialDetail.getReBalance()+projectFinancialDetail.getReDipl());%>
-										<td align="right" class="text-right"><%=df.format(projectFinancialDetail.getFeBalance()+projectFinancialDetail.getFeDipl())%></td>
-								       	<%btotalFe+=(projectFinancialDetail.getFeBalance()+projectFinancialDetail.getFeDipl());%>
-										<td align="right" class="text-right"><%=df.format(projectFinancialDetail.getReDipl())%></td>
-										<%totalREDIPL+=(projectFinancialDetail.getReDipl());%>
-										<td align="right" class="text-right"><%=df.format(projectFinancialDetail.getFeDipl())%></td>
-										<%totalFEDIPL+=(projectFinancialDetail.getFeDipl());%>
-										<td align="right" class="text-right"><%=df.format(projectFinancialDetail.getReBalance())%></td>
-										<%totReBalance+=(projectFinancialDetail.getReBalance());%>
-										<td align="right" class="text-right"><%=df.format(projectFinancialDetail.getFeBalance())%></td>
-										<%totFeBalance+=(projectFinancialDetail.getFeBalance());%>
-									</tr>
-			<%} }%>
-
-					<tr>
-						<td colspan="2"><b>Total</b></td>
-						<td align="right" class="text-right"><%=df.format(totReSanctionCost)%></td>
-						<td align="right" class="text-right"><%=df.format(totFESanctionCost)%></td>
-						<td align="right" class="text-right"><%=df.format(totREExpenditure)%></td>
-						<td align="right" class="text-right"><%=df.format(totFEExpenditure)%></td>
-						<td align="right" class="text-right"><%=df.format(totRECommitment)%></td>
-						<td align="right" class="text-right"><%=df.format(totFECommitment)%></td>
-						<td align="right" class="text-right"><%=df.format(btotalRe)%></td>
-						<td align="right" class="text-right"><%=df.format(btotalFe)%></td>
-						<td align="right" class="text-right"><%=df.format(totalREDIPL)%></td>
-						<td align="right" class="text-right"><%=df.format(totalFEDIPL)%></td>
-						<td align="right" class="text-right"><%=df.format(totReBalance)%></td>
-						<td align="right" class="text-right"><%=df.format(totFeBalance)%></td>
-					</tr>
-					<tr>
-						<td colspan="2"><b>GrandTotal</b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(totReSanctionCost+totFESanctionCost)%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(totREExpenditure+totFEExpenditure)%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(totRECommitment+totFECommitment)%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(btotalRe+btotalFe)%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(totalREDIPL+totalFEDIPL)%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(totReBalance+totFeBalance)%></b></td>
-					</tr>
-			                         
-			                         
-			                         
-			                    
-			                 
-			     </tbody>
-			     <%}else{ %>
-			     <tbody id="tbody<%=ProjectDetail.get(z)[0].toString()%>">
-			     <%int count=0;
-			     if(overallfinance!=null && overallfinance.size()>0 && overallfinance.get(z)!=null && overallfinance.get(z).size()>0)  {
-			    	for(Object[]obj:overallfinance.get(z)){ 
-			    	 %>
-			    	 <tr>
-			   <td 	align="center"class="bp-74"><%=++count %></td>
-				<td class="text-justify"><b><%=obj[4].toString()%></b></td>
-				<td class="text-right"><%=obj[5].toString()%></td>
-				<td class="text-right"><%=obj[6].toString()%></td>
-				<td class="text-right"><%=obj[7].toString()%></td>
-				<td class="text-right"><%=obj[8].toString()%></td>
-				<td class="text-right"><%=obj[9].toString()%></td>
-				<td class="text-right"><%=obj[10].toString()%></td>
-				<td class="text-right"><%=obj[11].toString()%></td>
-				<td class="text-right"><%=obj[12].toString()%></td>
-				<td class="text-right"><%=obj[13].toString()%></td>
-				<td class="text-right"><%=obj[14].toString()%></td>
-				<td class="text-right"><%=obj[15].toString()%></td>
-				<td class="text-right"><%=obj[16].toString()%></td>
-				</tr>
-			     <%}%>
-			    	 	<tr>
-						<td colspan="2"><b>Total</b></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[17].toString()%></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[18].toString()%></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[19].toString()%></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[20].toString()%></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[21].toString()%></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[22].toString()%></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[23].toString()%></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[24].toString()%></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[25].toString()%></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[26].toString()%></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[27].toString()%></td>
-						<td align="right" class="text-right"><%=overallfinance.get(z).get(0)[28].toString()%></td>
-					</tr>
-			     	<tr>
-						<td colspan="2"><b>GrandTotal</b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=Double.parseDouble(overallfinance.get(z).get(0)[17].toString())  +Double.parseDouble(overallfinance.get(z).get(0)[18].toString())%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=Double.parseDouble(overallfinance.get(z).get(0)[19].toString())  +Double.parseDouble(overallfinance.get(z).get(0)[20].toString())%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=Double.parseDouble(overallfinance.get(z).get(0)[21].toString())  +Double.parseDouble(overallfinance.get(z).get(0)[22].toString())%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=Double.parseDouble(overallfinance.get(z).get(0)[23].toString())  +Double.parseDouble(overallfinance.get(z).get(0)[24].toString())%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=Double.parseDouble(overallfinance.get(z).get(0)[25].toString())  +Double.parseDouble(overallfinance.get(z).get(0)[26].toString())%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=Double.parseDouble(overallfinance.get(z).get(0)[27].toString())  +Double.parseDouble(overallfinance.get(z).get(0)[28].toString())%></b></td>				     
-			     	</tr>
-			     <%}else{%> 
-			     	<tr>
-						<td colspan="2"><b>Total</b></td>
-						<td align="right" class="text-right"><%=df.format(totReSanctionCost)%></td>
-						<td align="right" class="text-right"><%=df.format(totFESanctionCost)%></td>
-						<td align="right" class="text-right"><%=df.format(totREExpenditure)%></td>
-						<td align="right" class="text-right"><%=df.format(totFEExpenditure)%></td>
-						<td align="right" class="text-right"><%=df.format(totRECommitment)%></td>
-						<td align="right" class="text-right"><%=df.format(totFECommitment)%></td>
-						<td align="right" class="text-right"><%=df.format(btotalRe)%></td>
-						<td align="right" class="text-right"><%=df.format(btotalFe)%></td>
-						<td align="right" class="text-right"><%=df.format(totalREDIPL)%></td>
-						<td align="right" class="text-right"><%=df.format(totalFEDIPL)%></td>
-						<td align="right" class="text-right"><%=df.format(totReBalance)%></td>
-						<td align="right" class="text-right"><%=df.format(totFeBalance)%></td>
-					</tr>
-					<tr>
-						<td colspan="2"><b>GrandTotal</b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(totReSanctionCost+totFESanctionCost)%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(totREExpenditure+totFEExpenditure)%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(totRECommitment+totFECommitment)%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(btotalRe+btotalFe)%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(totalREDIPL+totalFEDIPL)%></b></td>
-						<td colspan="2" align="right" class="text-right"><b><%=df.format(totReBalance+totFeBalance)%></b></td>
-					</tr>
-			     <% }%>
-			     </tbody>
-			     <% } %>
-					</table></div></div>
-			<% } %>
+	
 			<!-- ----------------------------------------  Overall Financial Status Div ----------------------------------------------------- -->
 
 			<!-- ---------------------------------------- P-10  Action Plan for Div ----------------------------------------------------- -->
-
 			<div class="carousel-item ">
 					<div class="content-header row ">
 					<div class="col-md-1" ><img class="bp-18"   <%if(Drdologo!=null ){ %> src="data:image/*;base64,<%=Drdologo%>" alt="Logo"<%}else{ %> alt="File Not Found" <%} %> ></div>
@@ -2739,10 +1898,11 @@ for (int z = 0; z < projectidlist.size(); z++){  %>
 					<% } %>
 
 					<!-- CALL Pfms_Milestone_PDC_New(:projectid, :interval) -->
-					<table class="subtables bp-55" >
+					<% boolean showNewPlan = "DLRL".equalsIgnoreCase((String) session.getAttribute("labcode"));  %>
+					<table class="subtables bp-55 <%=showNewPlan ? "ap-slide-table" : ""%>" >
 						<thead>
 							<tr>
-								<td colspan="10" class="border-0">
+								<td colspan="<%=showNewPlan ? 17 : 10%>" class="border-0">
 									<p class="bp-49">
 										<span class="notassign">NA</span> : Not Assigned &nbsp;&nbsp;
 										<span class="assigned">AA</span> : Activity Assigned &nbsp;&nbsp; 
@@ -2758,6 +1918,38 @@ for (int z = 0; z < projectidlist.size(); z++){  %>
 								</td>
 							</tr>
 
+							<% if (showNewPlan) { %>
+							<!-- Group headers -->
+							<tr>
+								<th rowspan="2">SN</th>
+								<th rowspan="2">MS</th>
+								<th rowspan="2">L</th>
+								<th colspan="4">As per Project Proposal / SoC</th>
+								<th rowspan="2">Responsibility</th>
+								<th colspan="3">Actual Progress as on Date</th>
+								<th colspan="2">Future Action Plan</th>
+								<th colspan="2">Impact on Project PDC</th>
+								<th rowspan="2">Remarks</th>
+								<th rowspan="2">Info</th>
+							</tr>
+							<!-- Sub headers -->
+							<tr>
+								<th>Technical Milestone</th>
+								<th>Start Date</th>
+								<th>Milestone Completion Date (PDC)</th>
+								<th>Financial Outlay<br>(&#8377; in Cr.)</th>
+								
+								<th>Percentage Completion of Technical Milestone</th>
+								<th>Status(DD)</th>
+								<th>Financial Outlay<br>(&#8377; in Cr.)</th>
+								
+								<th>Expected Date of Completion</th>
+								<th>Action Plan</th>
+								
+								<th>Yes/No</th>
+								<th>Overall Delay in Months</th>
+							</tr>
+							<% } else { %>
 							<tr>
 								<th class="width15">SN</th>
 								<th class="width20">MS</th>
@@ -2773,6 +1965,7 @@ for (int z = 0; z < projectidlist.size(); z++){  %>
 								<th class="width220">Remarks</th>
 								<th class="width30">Info</th>
 							</tr>
+							<% } %>
 						</thead>
 						<tbody>
 							<%
@@ -2789,12 +1982,40 @@ for (int z = 0; z < projectidlist.size(); z++){  %>
 
 									if (Integer.parseInt(obj[26].toString()) <= Integer.parseInt(levelid)) {
 								/*  if(obj[26].toString().equals("0")||obj[26].toString().equals("1")){ */
-							%>
+							%><% 
+								    int lvl = Integer.parseInt(obj[26].toString());
+								
+								        int[] idCols = {1, 2, 3, 4, 5, 6};
+								        Object idObj = obj[idCols[lvl]];
+								        long milActId = idObj != null ? Long.parseLong(idObj.toString()) : 0;
+								
+								        MilestoneActivityFutureProgress fp = milActId > 0 ? futureMap.get(milActId) : null;
+								
+								        int currentProgress = obj[16] != null ? Integer.parseInt(obj[16].toString()) : 0;
+								        int savedProgress   = (fp != null && fp.getProgress() != null) ? fp.getProgress().intValue() : currentProgress;
+								        int shownProgressInt = Math.max(savedProgress, currentProgress);   // never below the current %
+								        String shownProgress = String.valueOf(shownProgressInt);
+								
+								        String shownRemarks = (fp != null && fp.getRemarks() != null) ? fp.getRemarks()
+								                            : (obj[28] != null ? obj[28].toString() : "");
+									        // new values from futureMap (display only)
+									        LocalDate expectedDate = fp != null ? fp.getExpectedDate() : null;
+									        String shownExpectedDate = currentProgress < 100 && expectedDate != null ? sdf.format(sdf1.parse(expectedDate.toString())) : "-";
+									        String shownProposed = fp != null && fp.getProposedOutlay() != null ? fp.getProposedOutlay().stripTrailingZeros().toPlainString() : "-";
+									        String shownActual   = fp != null && fp.getActualOutlay() != null ? fp.getActualOutlay().stripTrailingZeros().toPlainString() : "-";
+									        String shownPlan     = currentProgress < 100 && fp != null && fp.getActionPlan() != null && !fp.getActionPlan().isEmpty()
+									                             ? org.apache.commons.text.StringEscapeUtils.escapeHtml4(fp.getActionPlan()) : "-";
+									        String shownImpact   = fp != null && fp.getPdcImpact() != null ? fp.getPdcImpact() : "";
+									        String impactText    = "Y".equals(shownImpact) ? "Yes" : "N".equals(shownImpact) ? "No" : "-";
+									        String delayText     = "Y".equals(shownImpact) && fp.getDelayMonths() != null ? fp.getDelayMonths().toString()
+									                             : "N".equals(shownImpact) && currentProgress < 100 ? "Nil" : "-";
+								
+								%>
 
 							<tr>
 								<td class="text-center"><%=serialno%></td>
 								<td class="text-center">M<%=obj[22]%></td>
-								<td class="text-center">
+								<%-- <td class="text-center">
 									<%
 									if (obj[26].toString().equals("0")) {
 									%> <!-- L --> <%
@@ -2811,7 +2032,7 @@ for (int z = 0; z < projectidlist.size(); z++){  %>
 									 %> 
 									 
 									 
-									 <%-- A-<%=countA%>  --%><%
+									 A-<%=countA%> <%
 									/*  countA++;
 									 countB = 1;
 									 countC = 1;
@@ -2823,26 +2044,63 @@ for (int z = 0; z < projectidlist.size(); z++){  %>
 												if(entry.getKey().toString().equalsIgnoreCase(obj[3].toString())){%>
 													<%=entry.getValue() %>
 											<%}}  
-									 %> <%-- B-<%=countB%> --%> <%
+									 %> B-<%=countB%> <%
 								/* 	 countB += 1;
 									 countC = 1;
 									 countD = 1;
 									 countE = 1; */
 									 } else if (obj[26].toString().equals("3")) {
+										 for(Map.Entry<Integer,String>entry:treeMapLevTwo.entrySet()){
+												if(entry.getKey().toString().equalsIgnoreCase(obj[3].toString())){%>
+													<%=entry.getValue() %>
+											<%}}  
+									 
 									 %> C-<%=countC%> <%
 									 countC += 1;
 									 countD = 1;
 									 countE = 1;
 									 } else if (obj[26].toString().equals("4")) {
+										 for(Map.Entry<Integer,String>entry:treeMapLevTwo.entrySet()){
+												if(entry.getKey().toString().equalsIgnoreCase(obj[3].toString())){%>
+													<%=entry.getValue() %>
+											<%}}  
+									 
 									 %> D-<%=countD%> <%
 									 countD += 1;
 									 countE = 1;
 									 } else if (obj[26].toString().equals("5")) {
+										 for(Map.Entry<Integer,String>entry:treeMapLevTwo.entrySet()){
+												if(entry.getKey().toString().equalsIgnoreCase(obj[3].toString())){%>
+													<%=entry.getValue() %>
+											<%}}  
+									 
 									 %> E-<%=countE%> <%
 									 countE++;
 									 }
 									 %>
-								</td>
+								</td> --%>
+								<td class="text-center">
+									<%
+									    String levelLabel = "";
+									    if (lvl >= 1 && lvl <= 5 && idObj != null) {
+									        Map<Integer, String> levelMap = null;
+									        switch (lvl) {
+									            case 1: levelMap = treeMapLevOne;   break;
+									            case 2: levelMap = treeMapLevTwo;   break;
+									            case 3: levelMap = treeMapLevThree; break;
+									            case 4: levelMap = treeMapLevFour;  break;
+									            case 5: levelMap = treeMapLevFive;  break;
+									        }
+									        if (levelMap != null) {
+									            String label = levelMap.get(Integer.parseInt(idObj.toString()));
+									            if (label != null) {
+									                levelLabel = label;
+									            }
+									        }
+									    }
+									%>
+									<%=levelLabel%>
+ 								</td>
 
 								<td class="<%if (obj[26].toString().equals("0")) { %>font-weight-bold <%}%> text-justify ">
 									<% if (obj[26].toString().equals("0")) { %> <%= (obj[9].toString())%> 
@@ -2861,12 +2119,19 @@ for (int z = 0; z < projectidlist.size(); z++){  %>
 									<%}%> 
 								<span <% if (LocalDate.parse(obj[8].toString()).isEqual(LocalDate.parse(obj[29].toString()))&& LocalDate.parse(obj[29].toString()).isBefore(LocalDate.parse(todayDate))){%>class="bp-50"<%}else if(LocalDate.parse(obj[8].toString()).isEqual(LocalDate.parse(obj[29].toString()))) {%>class="font-weight-bold"<%} %>><%=sdf.format(sdf1.parse(obj[29].toString()))%></span>
 								</td>
+								<% if (showNewPlan) { %>
+								<!-- Financial Outlay : As per Project Proposal / SoC -->
+								<td class="text-center"><%=shownProposed%></td>
+								<% } %>
 																<%if(!session.getAttribute("labcode").toString().equalsIgnoreCase("ADE")) {%>
 								
 								<td><%=obj[24]%><%-- (<%=obj[25] %>) --%></td>
 								
 								<%} %>
-								<td class="text-center"><%=obj[16]%>%</td>
+								<td class="text-center">
+									<%-- <%=obj[16]%>% --%>
+									<%=shownProgress %>%
+								</td>
 								
 								<% 
 									LocalDate StartDate = LocalDate.parse(obj[7].toString());
@@ -2894,8 +2159,19 @@ for (int z = 0; z < projectidlist.size(); z++){  %>
 									<%} %>
 												
 								</td>
+								<% if (showNewPlan) { %>
+								<!-- Financial Outlay : Actual Progress as on Date -->
+								<td class="text-center"><%=shownActual%></td>
+								<!-- Future Action Plan -->
+								<td class="text-center"><%=shownExpectedDate%></td>
+								<td><%=shownPlan%></td>
+								<!-- Impact on Project PDC -->
+								<td class="text-center"><%=impactText%></td>
+								<td class="text-center"><%=delayText%></td>
+								<% } %>
 								<td>
-									<% if (obj[28] != null) { %> <%=(obj[28].toString())%> <% } %>
+									<%-- <% if (obj[28] != null) { %> <%=(obj[28].toString())%> <% } %> --%>
+									<% if (shownRemarks != null) { %> <%=shownRemarks%> <% } %>
 								</td>
 								<td class="text-center">
 						
@@ -2910,7 +2186,7 @@ for (int z = 0; z < projectidlist.size(); z++){  %>
 								} %>
 							<% } else { %>
 								<tr>
-									<td colspan="10" class="text-center">Nil</td>
+									<td colspan="<%=showNewPlan ? 17 : 10%>" class="text-center">Nil</td>
 								</tr>
 							<% } %>
 						</tbody>
@@ -3335,11 +2611,17 @@ for (int z = 0; z < projectidlist.size(); z++){  %>
 			<li data-target="#presentation-slides" data-slide-to="<%=slideCount++ %>" class="carousel-indicator" data-toggle="tooltip" data-placement="top" title="7 (a) Work carried out, Achievements, test result etc"><b>7(a)</b></li>
 			<li data-target="#presentation-slides" data-slide-to="<%=slideCount++ %>" class="carousel-indicator" data-toggle="tooltip" data-placement="top" title="7 (b) TRL table with TRL at sanction stage and current stage indicating overall PRI"><b>7(b)</b></li>
 			<li data-target="#presentation-slides" data-slide-to="<%=slideCount++ %>" class="carousel-indicator" data-toggle="tooltip" data-placement="top" title="7 (c) Risk Matrix/Management Plan/Status."><b>7 (c)</b></li>
-			<%int chapter7a=1 ; int chapter7b=1;for (int z = 0; z < projectidlist.size(); z++) {%>
+			<%if(!"DLRL".equalsIgnoreCase(labCode)){
+				int chapter7a=1 ; int chapter7b=1;
+				for (int z = 0; z < projectidlist.size(); z++) {%>
 			<li data-target="#presentation-slides" data-slide-to="<%=slideCount++ %>" class="carousel-indicator" data-toggle="tooltip" data-placement="top" title="8 (a<%if(projectidlist.size()>1) {%><%="."+chapter7a%><%} %>) Details of Procurement Plan (<%=ProjectDetail.get(z)[1]%>)"><b>8(a<%if(projectidlist.size()>1) {%><%="."+chapter7a++%><%} %>)</b></li>
-			
 			<li data-target="#presentation-slides" data-slide-to="<%=slideCount++ %>" class="carousel-indicator" data-toggle="tooltip" data-placement="top" title="8 (b<%if(projectidlist.size()>1) {%><%="."+chapter7b%><%} %>) Procurement Status (<%=ProjectDetail.get(z)[1]%>)"><b>8(b<%if(projectidlist.size()>1) {%><%="."+chapter7b++%><%} %>)</b></li>
-			<%} %>
+			<%} }else{	
+				int chapter7a=1 ; int chapter7b=1;
+				for (int z = 0; z < projectidlist.size(); z++) {%>
+			<li data-target="#presentation-slides" data-slide-to="<%=slideCount++ %>" class="carousel-indicator" data-toggle="tooltip" data-placement="top" title="8 (a<%if(projectidlist.size()>1) {%><%="."+chapter7a%><%} %>) Details of Procurement Plan (<%=ProjectDetail.get(z)[1]%>)"><b>8(a<%if(projectidlist.size()>1) {%><%="."+chapter7a++%><%} %>)</b></li>
+			<li data-target="#presentation-slides" data-slide-to="<%=slideCount++ %>" class="carousel-indicator" data-toggle="tooltip" data-placement="top" title="8 (b<%if(projectidlist.size()>1) {%><%="."+chapter7b%><%} %>) Procurement Status (<%=ProjectDetail.get(z)[1]%>)"><b>8(b<%if(projectidlist.size()>1) {%><%="."+chapter7b++%><%} %>)</b></li>
+			<%} } %>
 				<%char ch6='a';for (int z = 0; z < projectidlist.size(); z++) {%>
 			<li data-target="#presentation-slides" data-slide-to="<%=slideCount++ %>" class="carousel-indicator" data-toggle="tooltip" data-placement="top" title="9. (<%=(char)(ch6) %>)  Overall Financial Status <%if(projectidlist.size()>1) {%>(<%=ProjectDetail.get(z)[1]%>) <%}%>"><b>9<%if(projectidlist.size()>1) {%>(<%=(char)(ch6++)%>)<%} %></b></li>
 			<%} %>

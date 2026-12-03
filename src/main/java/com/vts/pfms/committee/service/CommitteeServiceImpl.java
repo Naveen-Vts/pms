@@ -121,6 +121,10 @@ public class CommitteeServiceImpl implements CommitteeService{
 	@Value("${ApplicationFilesDrive}")
 	String uploadpath;
 	
+
+	@Value("${app.lab-code}")
+	String labCode;
+	
 	@Override
 	public long CommitteeAdd(CommitteeDto committeeDto) throws Exception
 	{
@@ -3219,7 +3223,11 @@ public class CommitteeServiceImpl implements CommitteeService{
 		}
 		LocalDate futureDay=LocalDate.parse(todayDate).plusDays(180);
 		if(subList.size()!=0) {
-		actionList=subList.stream().filter(i ->i[26].toString().equalsIgnoreCase("0")).collect(Collectors.toList());
+			if("DLRL".equalsIgnoreCase(labCode)) {
+				actionList = subList;
+			}else {
+				actionList=subList.stream().filter(i -> i[26].toString().equalsIgnoreCase("0")).collect(Collectors.toList());
+			}
 		}
 		return actionList;
 		
@@ -4390,8 +4398,37 @@ public Long UpdateMomAttach(Long scheduleId) throws Exception {
 	}
 
 	@Override
-	public List<Object[]> getCommitteeMainRepList(String committeeMainId) {
+	public List<Object[]> getCommitteeMainRepList(String committeeMainId) throws Exception {
 		return dao.getCommitteeMainRepList(committeeMainId);
+	}
+
+	@Override
+	public long editRepresentative(CommitteeInvitationDto dto) throws Exception {
+	    long invitationId = Long.parseLong(dto.getInvitationId());
+	    CommitteeInvitation invite = dao.findCommitteeInvitation(invitationId);
+	    if (invite == null) return 0;
+
+	    invite.setEmpId(Long.parseLong(dto.getEmpId()));
+	    invite.setLabCode(dto.getEmpLabCode());
+	    invite.setDesigId(dto.getDesignationId());
+	    // memberType (repCode), scheduleId, attendance etc. stay as they are
+	    invite.setModifiedBy(dto.getModifiedBy());                   // if your entity has these
+	    invite.setModifiedDate(sdf1.format(new Date()));
+	    
+	    System.out.println("============="+invite);
+
+	    return dao.updateCommitteeInvitation(invite);
+	}
+
+	@Override
+	public CommitteeMain committeeMainByCommitteeId(String committeeId, String projectid, String initiationid,String divisionid) throws Exception {
+		if(committeeId == null) return null;
+		
+		if(projectid == null) projectid = "0";
+		if(initiationid == null) initiationid = "0";
+		if(divisionid == null) divisionid = "0";
+		
+		return dao.committeeMainByCommitteeId(committeeId,projectid,initiationid,divisionid);
 	}
 	
 }

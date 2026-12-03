@@ -4349,6 +4349,35 @@ private static final String ENOTEAPPROVELIST="SELECT MAX(a.EnoteId) AS EnoteId,M
 			return List.of();
 		}
 	}
+	
+	@Override
+	public CommitteeInvitation findCommitteeInvitation(long id) throws Exception {
+	    return manager.find(CommitteeInvitation.class, id);
+	}
+
+	@Override
+	public long updateCommitteeInvitation(CommitteeInvitation invite) throws Exception {
+	    manager.merge(invite);
+	    manager.flush();
+	    return invite.getCommitteeInvitationId();   // use your entity's actual ID getter
+	}
+
+	@Override
+	public CommitteeMain committeeMainByCommitteeId(String committeeId, String projectid, String initiationid, String divisionid) throws Exception {
+		try {
+	        return manager.createQuery(
+	                "SELECT p FROM CommitteeMain p WHERE p.CommitteeId = :cid AND p.ProjectId = :pid AND p.InitiationId = :iid AND p.DivisionId = :did AND p.IsActive = 1",
+	                CommitteeMain.class)
+	            .setParameter("sid", committeeId)
+	            .setParameter("pid", projectid)
+	            .setParameter("iid", initiationid)
+	            .setParameter("did", divisionid)
+	            .setMaxResults(1)
+	            .getSingleResult();
+	    } catch (NoResultException e) {
+	        return null;
+	    }
+	}
 }
 
 

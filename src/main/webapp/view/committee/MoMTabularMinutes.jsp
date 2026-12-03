@@ -291,7 +291,7 @@
 			 			members.add(name);
 			 		}
 			 		else{
-			 			if(!labcode.equalsIgnoreCase(invitedlist.get(i)[11].toString()) && invitedlist.get(i)[16]!=null){
+			 			if(!"Y".equalsIgnoreCase(invitedlist.get(i)[17].toString()) && invitedlist.get(i)[16]!=null){
 			 				name = name.concat(" ("+invitedlist.get(i)[16].toString()+" Through VC )");
 			 			}
 			 			//System.out.println("==========="+labcode+"======"+invitedlist.get(i)[11].toString()+"==========="+name);
@@ -318,7 +318,7 @@
 			 	//if(invitedlist.get(i)[6].toString()!=null && invitedlist.get(i)[7].toString()!=null) members.add(invitedlist.get(i)[12].toString()+". "+ invitedlist.get(i)[6].toString()+", "+invitedlist.get(i)[7].toString());
 			 	if(invitedlist.get(i)[6].toString()!=null && invitedlist.get(i)[7].toString()!=null){
 			 		String name = (invitedlist.get(i)[6]!=null?invitedlist.get(i)[6].toString():"")+", "+(invitedlist.get(i)[7]!=null?invitedlist.get(i)[7].toString():"");
-			 		if(!labcode.equalsIgnoreCase(invitedlist.get(i)[11].toString()) && invitedlist.get(i)[16]!=null){
+			 		if(!"Y".equalsIgnoreCase(invitedlist.get(i)[17].toString()) && invitedlist.get(i)[16]!=null){
 		 				name = name.concat(" ("+invitedlist.get(i)[16].toString()+" Through VC )");
 		 			}
 		 			//System.out.println("==========="+labcode+"======"+invitedlist.get(i)[11].toString()+"==========="+name);

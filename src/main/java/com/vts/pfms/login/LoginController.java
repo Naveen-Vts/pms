@@ -144,12 +144,6 @@ public class LoginController {
 	
 	private static final RestTemplate restTemplate = new RestTemplate();
 
-	@Value("${centralapp}")
-	private String centralapp;
-	@Value("${server_uri}")
-    private String uri;
-	@Value("${ibas_uri}")
-    private String ibasUri;
 	@Value("${interval}")
 	private String interval;
 	
@@ -236,7 +230,7 @@ public class LoginController {
 	        if (ex instanceof AuthenticationException ae) {
 	            model.addAttribute("error", ae.getMessage());
 	        }else {
-	        	model.addAttribute("error", "Your username and password is invalid.");
+	        	model.addAttribute("error", "Your username or password is invalid.");
 	        }
 	        ses.removeAttribute("SPRING_SECURITY_LAST_EXCEPTION");   // show it only once
 	    }
@@ -405,7 +399,7 @@ public class LoginController {
 		
 		logger.info(new Date() + "Inside login ");
 		if (error != null)
-			model.addAttribute("error", "Your username and password is invalid.");
+			model.addAttribute("error", "Your username or password is invalid.");
 		
 		if (logout != null)
 			model.addAttribute("message", "You have been logged out successfully.");
@@ -976,7 +970,6 @@ public class LoginController {
 			
 			// req.setAttribute("NotiecList",rfpmainservice.getAllNotice());
            //req.setAttribute("budgetlist",rfpmainservice.ProjectBudgets());
-			req.setAttribute("ibasUri", ibasUri);
 			req.setAttribute("interval", interval);
 //			req.setAttribute("ibasV3Uri", "http:8082/ibas");
 //			req.setAttribute("ProjectInitiationList", headerservice.ProjectIntiationList(EmpId, LoginType).size());

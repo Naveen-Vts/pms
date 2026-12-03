@@ -56,10 +56,7 @@ public class PFTSController {
 	PFTSService service;
 	
 //	private static final RestTemplate restTemplate = new RestTemplate();
-	
-	@Value("${server_uri}")
-    private String uri;
-	
+		
 	@Autowired
 	FeignClientService serv;
 	
